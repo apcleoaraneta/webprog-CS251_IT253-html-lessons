@@ -9,6 +9,7 @@ body {
     font-family: 'Hanken Grotesk', sans-serif;
     margin: 0;
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 h1,
@@ -40,75 +41,100 @@ h3 {
     color: #111113;
 }
 
+#gallery {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    height: calc(100vh - 65px);
+    min-height: calc(100vh - 65px);
+    padding: 0;
+    overflow: hidden;
+    background: rgb(10, 10, 10);
+}
+
 #gallery-viewport {
     position: relative;
     width: 100%;
-    height: 60vh;
+    height: 100%;
     overflow: hidden;
-    background: #111113;
+    background: rgb(10, 10, 10);
+    cursor: grab;
 }
 
 #gallery-canvas {
     position: absolute;
-    width: 140%;
-    height: 140%;
+    width: 140vmax;
+    height: 140vmax;
     top: 0;
     left: 0;
 }
 
+.gallery-label {
+    position: absolute;
+    bottom: 20px;
+    left: 28px;
+    z-index: 10;
+    color: rgba(255, 255, 255, 0.55);
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+}
+
 .tile {
-    border-radius: 12px;
+    border-radius: 1vmax;
     position: absolute;
     overflow: hidden;
+    cursor: pointer;
     transition: transform 800ms ease;
 }
 
 .tile:hover {
-    transform: scale(1.08);
+    transform: scale(1.1);
     z-index: 2;
 }
 
-.tile>img {
+.tile > img {
     height: 100%;
     width: 100%;
     object-fit: cover;
+    border-radius: inherit;
     opacity: 0;
     transition: opacity 800ms ease, transform 800ms ease;
 }
 
-.tile:hover>img {
+.tile:hover > img {
     opacity: 1;
-    transform: scale(1.02);
+    transform: scale(1.01);
 }
 
 .tile:nth-child(1) {
-    background: #ffee58;
-    width: 24%;
-    height: 34%;
-    left: 8%;
-    top: 10%;
+    background: rgb(255, 238, 88);
+    width: 22%;
+    height: 22%;
+    left: 10%;
+    top: 12%;
 }
 
 .tile:nth-child(2) {
-    background: #42a5f5;
-    width: 22%;
-    height: 38%;
-    left: 42%;
+    background: rgb(66, 165, 245);
+    width: 20%;
+    height: 26%;
+    left: 46%;
     top: 14%;
 }
 
 .tile:nth-child(3) {
-    background: #ef5350;
-    width: 26%;
-    height: 32%;
+    background: rgb(239, 83, 80);
+    width: 24%;
+    height: 22%;
     left: 16%;
-    top: 56%;
+    top: 52%;
 }
 
 .tile:nth-child(4) {
-    background: #66bb6a;
-    width: 24%;
-    height: 36%;
-    left: 68%;
-    top: 44%;
+    background: rgb(102, 187, 106);
+    width: 22%;
+    height: 26%;
+    left: 56%;
+    top: 48%;
 }
