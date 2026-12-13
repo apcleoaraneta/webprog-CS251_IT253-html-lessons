@@ -4,7 +4,14 @@
     --bs-secondary-color: #585d56;
     --bs-tertiary-bg: #e8e3d7;
     --bs-border-color: #d8d3c6;
+    --bs-primary: #a83222;
+    --bs-primary-rgb: 168, 50, 34;
     --bs-dark-rgb: 31, 36, 32;
+}
+
+::selection {
+    background: #a83222;
+    color: #faf7f0;
 }
 
 html {
@@ -26,6 +33,11 @@ body {
 .navbar {
     background: #f4f0e8 !important;
     border-color: #d8d3c6 !important;
+}
+
+.navbar .nav-link:hover,
+.navbar .navbar-brand:hover {
+    color: #a83222 !important;
 }
 
 .card,
@@ -197,7 +209,7 @@ h3,
 
 .hover-card::before {
     background: radial-gradient(420px circle at var(--mouse-x) var(--mouse-y),
-            rgba(0, 47, 167, 0.08),
+            rgba(168, 50, 34, 0.08),
             transparent 60%);
 }
 
@@ -210,7 +222,7 @@ h3,
 .hover-card::after {
     padding: 1.5px;
     background: radial-gradient(260px circle at var(--mouse-x) var(--mouse-y),
-            rgba(0, 47, 167, 0.75),
+            rgba(168, 50, 34, 0.78),
             transparent 65%);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
