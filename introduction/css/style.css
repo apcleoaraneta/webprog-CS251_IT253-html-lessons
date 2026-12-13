@@ -76,11 +76,61 @@ h3,
 #hero {
     width: 100vw;
     margin-left: calc(50% - 50vw);
-    padding: 40px 24px;
+    padding: 40px 24px 28px;
     background-color: #f4f0e8;
     background-size: cover;
     background-position: center;
-    background-image: url("../assets/zen-horizon.jpg");
+    background-image:
+        linear-gradient(180deg, rgba(244, 240, 232, 0.28) 0%, rgba(244, 240, 232, 0.08) 48%, rgba(244, 240, 232, 0.72) 100%),
+        url("../assets/zen-horizon.jpg");
+}
+
+.hero-note {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #3c423b;
+    max-width: 34ch;
+}
+
+.hero-statement {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: end;
+    gap: clamp(16px, 4vw, 56px);
+    padding-top: 20px;
+    border-top: 1px solid rgba(28, 30, 27, 0.22);
+}
+
+.hero-italic {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    line-height: 0.92;
+    color: #1c1e1b;
+}
+
+.hero-headline {
+    text-align: right;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(2.1rem, 5vw, 4.4rem);
+    line-height: 0.94;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #1c1e1b;
+}
+
+@media (max-width: 768px) {
+    .hero-statement {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-headline {
+        text-align: left;
+    }
 }
 
 .section h2 {
