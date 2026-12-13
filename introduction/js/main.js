@@ -19,3 +19,57 @@ if (viewport && canvas) {
         );
     });
 }
+
+
+
+const { createApp } = Vue;
+
+const aboutMeApp = createApp({
+    data() {
+        return {
+            aboutMe: [
+                {
+                    title: "About Me",
+                    dark: false,
+                    paragraphs: [
+                        "I'm Leo Donn Araneta, a Computer Science student at Asia Pacific College with an interest in software development, artificial intelligence, and automation. I enjoy exploring new technologies and turning ideas into practical projects, whether through school activities, personal projects, or hackathons. I'm particularly interested in how AI can be integrated into software to solve real-world problems and make processes more efficient.",
+                        "I believe the best way to learn is by building things, understanding how they work, and continuously improving them."
+                    ]
+                },
+
+                {
+                    title: "Goals",
+                    dark: true,
+                    paragraphs: [
+                        "My goal is to pursue a career in AI automation, software engineering, or the SAP field. I'm still open to exploring different opportunities within these fields as I continue developing my technical skills, expanding my knowledge, and discovering where my interests and strengths can take me."
+                    ]
+                }
+            ]
+        };
+    }
+});
+
+aboutMeApp.component("about-card", {
+    props: ["card"],
+    template: `
+        <div class="col-lg-6">
+            <div :class="card.dark ? 'p-4 p-lg-5 rounded-4 bg-dark text-white h-100 d-flex flex-column' : 'p-4 p-lg-5 rounded-4 border bg-white h-100 d-flex flex-column'">
+                <p v-for="(text, index) in card.paragraphs"
+                   :key="index"
+                   :class="card.dark ? 'fs-5 text-white-50 lh-lg mb-4' : 'fs-5 text-body-secondary lh-lg mb-3'">
+                    {{ text }}
+                </p>
+                <h2 :class="card.dark ? 'display-5 fw-bold mt-auto mb-0 text-white' : 'display-5 fw-bold mt-auto mb-0'">
+                    {{ card.title }}
+                </h2>
+            </div>
+        </div>
+    `
+});
+
+aboutMeApp.mount("#about-app");
+
+
+
+
+

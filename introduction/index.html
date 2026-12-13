@@ -15,6 +15,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
     <script src="js/main.js" defer></script>
 </head>
 
@@ -70,47 +71,11 @@
 
 
         <!--ABOUT ME-->
-
-
         <section id="about" class="section border-bottom">
-            <div class="row g-4 py-lg-3">
+            <div id="about-app" class="row g-4 py-lg-3">
 
-                <div class="col-lg-6">
-                    <div class="p-4 p-lg-5 rounded-4 border bg-white h-100 d-flex flex-column">
-
-                        <p class="fs-5 text-body-secondary lh-lg mb-3">
-                            I'm Leo Donn Araneta, a Computer Science student at Asia Pacific College with an interest in
-                            software development, artificial intelligence, and automation. I enjoy exploring new
-                            technologies
-                            and turning ideas into practical projects, whether through school activities, personal
-                            projects,
-                            or
-                            hackathons. I'm particularly interested in how AI can be integrated into software to solve
-                            real-world problems and make processes more efficient.
-                        </p>
-
-                        <p class="fs-5 text-body-secondary lh-lg mb-3">
-                            I believe the best way to learn is by building things, understanding how they work, and
-                            continuously improving them.
-                        </p>
-                        <h2 class="display-5 fw-bold mt-auto mb-0">About Me</h2>
-
-                    </div>
-                </div>
-
-                <div class="col-lg-6">
-                    <div class="p-4 p-lg-5 rounded-4 bg-dark text-white h-100 d-flex flex-column">
-                        <p class="fs-5 text-white-50 lh-lg mb-4">
-                            My goal is to pursue a career in AI automation, software engineering, or the SAP field. I'm
-                            still
-                            open to exploring different opportunities within these fields as I continue developing my
-                            technical
-                            skills, expanding my knowledge, and discovering where my interests and strengths can take
-                            me.
-                        </p>
-                        <h3 class="display-5 fw-bold mt-auto mb-0 text-white">Goals</h3>
-                    </div>
-                </div>
+                <about-card v-for="card in aboutMe" :key="card.title" :card="card">
+                </about-card>
             </div>
         </section>
 
