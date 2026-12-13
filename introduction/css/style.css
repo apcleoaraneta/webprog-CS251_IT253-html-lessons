@@ -6,16 +6,26 @@ html {
 }
 
 body {
-    font-family: 'Hanken Grotesk', sans-serif;
+    font-family: 'Plus Jakarta Sans', sans-serif;
     margin: 0;
     line-height: 1.6;
     overflow-x: hidden;
 }
 
 h1,
-h2,
-h3 {
-    font-family: 'Bricolage Grotesque', sans-serif;
+h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+}
+
+h3,
+.navbar-brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.badge,
+.gallery-label {
+    font-family: 'JetBrains Mono', monospace;
 }
 
 .section {
@@ -30,20 +40,19 @@ h3 {
     justify-content: flex-start;
 }
 
-.section h2,
-#about h2 {
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    margin-bottom: 0;
-}
-
-#about h3 {
+.section h2 {
     margin-top: auto;
     margin-bottom: 20px;
     font-size: clamp(3rem, 7vw, 5.5rem);
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     color: #111113;
+}
+
+#about h2 {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    margin-bottom: 0;
 }
 
 #gallery {
@@ -79,7 +88,6 @@ h3 {
     left: 28px;
     z-index: 10;
     color: rgba(255, 255, 255, 0.55);
-    font-family: 'Bricolage Grotesque', sans-serif;
     font-size: 0.95rem;
     letter-spacing: 0.04em;
     pointer-events: none;

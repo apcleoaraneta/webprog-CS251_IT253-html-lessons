@@ -59,7 +59,7 @@ aboutMeApp.component("about-card", {
                    :class="card.dark ? 'fs-6 text-white-50 lh-base mb-3' : 'fs-6 text-body-secondary lh-base mb-3'">
                     {{ text }}
                 </p>
-                <h2 :class="card.dark ? 'display-5 fw-bold mt-auto mb-0 text-white' : 'display-5 fw-bold mt-auto mb-0'">
+                <h2 :class="card.dark ? 'display-5 fw-medium mt-auto mb-0 text-white' : 'display-5 fw-medium mt-auto mb-0'">
                     {{ card.title }}
                 </h2>
             </div>
