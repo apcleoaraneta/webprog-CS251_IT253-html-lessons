@@ -52,7 +52,7 @@
                 <p class="hero-note mb-3">"The unexamined life is not worth living." / Socrates</p>
                 <div class="hero-statement">
                     <span class="hero-italic">Learn</span>
-                    <h1 class="hero-headline mb-0">By Building Things<br>That Work</h1>
+                    <h1 class="hero-headline mb-0">By Doing</h1>
                 </div>
             </div>
         </section>
@@ -60,10 +60,16 @@
 
         <!--ABOUT ME-->
         <section id="about" class="section border-bottom">
-            <div id="about-app" class="row g-4">
+            <div class="row g-4 my-auto">
+                <div class="col-lg-5">
+                    <img src="assets/gallery.jpg" alt="Portrait of Leo Donn Araneta"
+                        class="w-100 h-100 rounded-4 border object-fit-cover about-portrait">
+                </div>
 
-                <about-card v-for="card in aboutMe" :key="card.title" :card="card">
-                </about-card>
+                <div id="about-app" class="col-lg-7 d-flex flex-column gap-4">
+                    <about-card v-for="card in aboutMe" :key="card.title" :card="card">
+                    </about-card>
+                </div>
             </div>
         </section>
 

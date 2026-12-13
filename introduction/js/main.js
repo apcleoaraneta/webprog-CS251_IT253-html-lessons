@@ -52,25 +52,20 @@ const aboutMeApp = createApp({
 aboutMeApp.component("about-card", {
     props: ["card"],
     template: `
-        <div class="col-lg-6">
-            <div :class="card.dark ? 'hover-card p-4 rounded-4 bg-dark text-white h-100 d-flex flex-column' : 'hover-card p-4 rounded-4 border bg-white h-100 d-flex flex-column'">
-                <p v-for="(text, index) in card.paragraphs"
-                   :key="index"
-                   :class="card.dark ? 'fs-6 text-white-50 lh-base mb-3' : 'fs-6 text-body-secondary lh-base mb-3'">
-                    {{ text }}
-                </p>
-                <h2 :class="card.dark ? 'display-5 fw-medium mt-auto mb-0 text-white' : 'display-5 fw-medium mt-auto mb-0'">
-                    {{ card.title }}
-                </h2>
-            </div>
+        <div :class="card.dark ? 'hover-card p-4 rounded-4 bg-dark text-white d-flex flex-column' : 'hover-card p-4 rounded-4 border bg-white d-flex flex-column'">
+            <p v-for="(text, index) in card.paragraphs"
+               :key="index"
+               :class="card.dark ? 'fs-6 text-white-50 lh-base mb-3' : 'fs-6 text-body-secondary lh-base mb-3'">
+                {{ text }}
+            </p>
+            <h2 :class="card.dark ? 'display-5 fw-medium mt-auto mb-0 text-white' : 'display-5 fw-medium mt-auto mb-0'">
+                {{ card.title }}
+            </h2>
         </div>
     `
 });
 
 aboutMeApp.mount("#about-app");
-
-
-
 
 // HOVER EFFECT
 document.addEventListener("mousemove", (e) => {

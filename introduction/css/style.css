@@ -300,3 +300,7 @@ h3,
 .hover-card:hover::after {
     opacity: 1;
 }
+
+.about-portrait {
+    min-height: 360px;
+}
