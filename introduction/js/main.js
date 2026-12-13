@@ -53,10 +53,10 @@ aboutMeApp.component("about-card", {
     props: ["card"],
     template: `
         <div class="col-lg-6">
-            <div :class="card.dark ? 'p-4 rounded-4 bg-dark text-white h-100 d-flex flex-column' : 'p-4 p-lg-5 rounded-4 border bg-white h-100 d-flex flex-column'">
+            <div :class="card.dark ? 'hover-card p-4 rounded-4 bg-dark text-white h-100 d-flex flex-column' : 'hover-card p-4 rounded-4 border bg-white h-100 d-flex flex-column'">
                 <p v-for="(text, index) in card.paragraphs"
                    :key="index"
-                   :class="card.dark ? '1h-lg text-white-50 lh-lg mb-4' : '1h-base text-body-secondary lh-lg mb-3'">
+                   :class="card.dark ? 'fs-6 text-white-50 lh-base mb-3' : 'fs-6 text-body-secondary lh-base mb-3'">
                     {{ text }}
                 </p>
                 <h2 :class="card.dark ? 'display-5 fw-bold mt-auto mb-0 text-white' : 'display-5 fw-bold mt-auto mb-0'">
@@ -72,4 +72,11 @@ aboutMeApp.mount("#about-app");
 
 
 
-
+// HOVER EFFECT
+document.addEventListener("mousemove", (e) => {
+    document.querySelectorAll(".hover-card").forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+    });
+});

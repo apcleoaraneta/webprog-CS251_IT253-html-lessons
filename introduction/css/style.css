@@ -143,3 +143,59 @@ h3 {
     left: 56%;
     top: 48%;
 }
+
+
+
+/* ---------- Hover Effect ---------- */
+
+.hover-card {
+    position: relative;
+    overflow: hidden;
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+}
+
+.hover-card::before,
+.hover-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+.hover-card::before {
+    background: radial-gradient(420px circle at var(--mouse-x) var(--mouse-y),
+            rgba(0, 47, 167, 0.08),
+            transparent 60%);
+}
+
+.hover-card.bg-dark::before {
+    background: radial-gradient(420px circle at var(--mouse-x) var(--mouse-y),
+            rgba(255, 255, 255, 0.12),
+            transparent 60%);
+}
+
+.hover-card::after {
+    padding: 1.5px;
+    background: radial-gradient(260px circle at var(--mouse-x) var(--mouse-y),
+            rgba(0, 47, 167, 0.75),
+            transparent 65%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.hover-card.bg-dark::after {
+    background: radial-gradient(260px circle at var(--mouse-x) var(--mouse-y),
+            rgba(255, 255, 255, 0.7),
+            transparent 65%);
+}
+
+.hover-card:hover::before,
+.hover-card:hover::after {
+    opacity: 1;
+}
