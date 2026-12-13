@@ -31,6 +31,11 @@ h3 {
 }
 
 .section h2,
+#about h2 {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    margin-bottom: 0;
+}
+
 #about h3 {
     margin-top: auto;
     margin-bottom: 20px;
@@ -93,7 +98,7 @@ h3 {
     z-index: 2;
 }
 
-.tile > img {
+.tile>img {
     height: 100%;
     width: 100%;
     object-fit: cover;
@@ -102,7 +107,7 @@ h3 {
     transition: opacity 800ms ease, transform 800ms ease;
 }
 
-.tile:hover > img {
+.tile:hover>img {
     opacity: 1;
     transform: scale(1.01);
 }

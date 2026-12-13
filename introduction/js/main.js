@@ -53,10 +53,10 @@ aboutMeApp.component("about-card", {
     props: ["card"],
     template: `
         <div class="col-lg-6">
-            <div :class="card.dark ? 'p-4 p-lg-5 rounded-4 bg-dark text-white h-100 d-flex flex-column' : 'p-4 p-lg-5 rounded-4 border bg-white h-100 d-flex flex-column'">
+            <div :class="card.dark ? 'p-4 rounded-4 bg-dark text-white h-100 d-flex flex-column' : 'p-4 p-lg-5 rounded-4 border bg-white h-100 d-flex flex-column'">
                 <p v-for="(text, index) in card.paragraphs"
                    :key="index"
-                   :class="card.dark ? 'fs-5 text-white-50 lh-lg mb-4' : 'fs-5 text-body-secondary lh-lg mb-3'">
+                   :class="card.dark ? '1h-lg text-white-50 lh-lg mb-4' : '1h-base text-body-secondary lh-lg mb-3'">
                     {{ text }}
                 </p>
                 <h2 :class="card.dark ? 'display-5 fw-bold mt-auto mb-0 text-white' : 'display-5 fw-bold mt-auto mb-0'">
