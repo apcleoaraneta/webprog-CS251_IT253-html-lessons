@@ -35,13 +35,15 @@
 
             <div class="collapse navbar-collapse" id="mainNavbar">
                 <div class="navbar-nav gap-lg-3 ms-auto">
-                    <a href="#about" class="nav-link text-secondary text-dark">About</a>
-                    <a href="#education" class="nav-link text-secondary text-dark">Education</a>
-                    <a href="#projects" class="nav-link text-secondary text-dark">Projects</a>
-                    <a href="#hobbies" class="nav-link text-secondary text-dark">Hobbies and Interests</a>
-                    <a href="#gallery" class="nav-link text-secondary text-dark">Gallery</a>
-                    <a href="#guestbook" class="nav-link text-secondary text-dark">Guestbook</a>
+                    <section class="navbar-nav gap-lg-3 ms-auto">
+                        <a href="#about" class="nav-link text-secondary text-dark">About</a>
+                        <a href="#education" class="nav-link text-secondary text-dark">Education</a>
+                        <a href="#projects" class="nav-link text-secondary text-dark">Projects</a>
+                        <a href="#hobbies" class="nav-link text-secondary text-dark">Hobbies and Interests</a>
+                        <a href="#gallery" class="nav-link text-secondary text-dark">Gallery</a>
+                        <a href="#guestbook" class="nav-link text-secondary text-dark">Guestbook</a>
                 </div>
+                </section>
             </div>
         </header>
     </nav>
@@ -280,7 +282,8 @@
                         <img src="assets/gallery-cafe.jpg" alt="Sunlit glass cafe interior" loading="lazy">
                     </div>
                     <div class="tile">
-                        <img src="assets/PXL_20261019_075328523.PORTRAIT.jpg" alt="Portrait under green leaves" loading="lazy">
+                        <img src="assets/PXL_20261019_075328523.PORTRAIT.jpg" alt="Portrait under green leaves"
+                            loading="lazy">
                     </div>
                     <div class="tile">
                         <img src="assets/gallery-lt.jpg" alt="L and T written in the sand by the shore" loading="lazy">
@@ -312,7 +315,8 @@
                                 <div>
                                     <label for="gb-role" class="guestbook-label mb-1">Role / Affiliation</label>
                                     <input id="gb-role" v-model.trim="newEntry.role" type="text" maxlength="40"
-                                        class="form-control guestbook-input" placeholder="Classmate, Visitor, Developer...">
+                                        class="form-control guestbook-input"
+                                        placeholder="Classmate, Visitor, Developer...">
                                 </div>
 
                                 <div class="flex-fill d-flex flex-column">
@@ -337,14 +341,13 @@
                             <span class="guestbook-eyebrow mb-0">
                                 {{ entries.length }} {{ entries.length === 1 ? 'Entry' : 'Entries' }}
                             </span>
-                            <button v-if="entries.length > 0" type="button"
-                                class="btn btn-sm guestbook-clear-btn" @click="clearEntries">
+                            <button v-if="entries.length > 0" type="button" class="btn btn-sm guestbook-clear-btn"
+                                @click="clearEntries">
                                 Clear All
                             </button>
                         </div>
 
-                        <div v-if="entries.length === 0"
-                            class="card border rounded-4 p-4 text-center my-auto">
+                        <div v-if="entries.length === 0" class="card border rounded-4 p-4 text-center my-auto">
                             <p class="text-body-secondary small mb-0">
                                 No notes yet. Be the first to sign the guestbook.
                             </p>
@@ -360,7 +363,7 @@
                 </div>
             </div>
 
-            <h2 class="display-6 fw-medium mb-4 text-center">Guestbook</h2>
+            <h2 class="display-6 fw-medium mb-4 text-end">Guestbook</h2>
         </section>
 
     </main>
