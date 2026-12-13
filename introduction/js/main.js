@@ -1,3 +1,4 @@
+// GALLERY PANNING
 const viewport = document.getElementById("gallery-viewport");
 const canvas = document.getElementById("gallery-canvas");
 
@@ -20,10 +21,9 @@ if (viewport && canvas) {
     });
 }
 
-
-
 const { createApp } = Vue;
 
+// ABOUT ME VUE COMPONENT
 const aboutMeApp = createApp({
     data() {
         return {
@@ -69,9 +69,9 @@ aboutMeApp.mount("#about-app");
 
 // HOVER EFFECT
 document.addEventListener("mousemove", (e) => {
-    document.querySelectorAll(".hover-card").forEach((card) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
-    });
-});
+    const card = e.target.closest(".hover-card");
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+    card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+}, { passive: true });
