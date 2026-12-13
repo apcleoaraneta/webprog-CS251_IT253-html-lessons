@@ -245,3 +245,114 @@ guestbookApp.component("guestbook-board", {
 });
 
 guestbookApp.mount("#guestbook-app");
+
+// HOBBIES SHOWCASE
+const hobbiesApp = createApp({});
+
+hobbiesApp.component("hobbies-showcase", {
+    data() {
+        return {
+            activeTab: "anime",
+            selectedBookIndex: 0,
+            animeList: [
+                {
+                    title: "Gintama",
+                    cover: "assets/gintama.png",
+                    cutout: "assets/gintama-cutout.png"
+                },
+                {
+                    title: "One Piece",
+                    cover: "assets/demalo.png",
+                    cutout: "assets/demalo-cutout.png"
+                },
+                {
+                    title: "Yu Yu Hakusho",
+                    cover: "assets/YuYu%20Hakusho.png",
+                    cutout: "assets/toguro-cutout.png"
+                }
+            ],
+            booksList: [
+                {
+                    title: "Crime and Punishment",
+                    author: "Fyodor Dostoevsky",
+                    cover: "assets/crime%20and%20punishment.png",
+                    quote: "Pain and suffering are always inevitable for a large intelligence and a deep heart."
+                },
+                {
+                    title: "The Alchemist",
+                    author: "Paulo Coelho",
+                    cover: "assets/the%20alchemist.png",
+                    quote: "And, when you want something, all the universe conspires in helping you to achieve it."
+                },
+                {
+                    title: "Man's Search for Meaning",
+                    author: "Viktor E. Frankl",
+                    cover: "assets/man's%20search%20for%20meaning.png",
+                    quote: "Everything can be taken from a man but one thing: the last of the human freedoms, to choose one's attitude in any given set of circumstances."
+                }
+            ]
+        };
+    },
+    computed: {
+        selectedBook() {
+            return this.booksList[this.selectedBookIndex];
+        }
+    },
+    template: `
+        <div>
+            <div class="hobbies-header">
+                <div class="hobby-tabs" role="tablist" aria-label="Hobbies category">
+                    <button
+                        type="button"
+                        role="tab"
+                        class="hobby-tab"
+                        :class="{ active: activeTab === 'anime' }"
+                        :aria-selected="activeTab === 'anime'"
+                        @click="activeTab = 'anime'"
+                    >Anime</button>
+                    <button
+                        type="button"
+                        role="tab"
+                        class="hobby-tab"
+                        :class="{ active: activeTab === 'books' }"
+                        :aria-selected="activeTab === 'books'"
+                        @click="activeTab = 'books'"
+                    >Books</button>
+                </div>
+            </div>
+
+            <div v-if="activeTab === 'anime'" class="anime-row">
+                <article v-for="item in animeList" :key="item.title" class="pop-card">
+                    <div class="pop-wrapper">
+                        <img :src="item.cover" :alt="item.title + ' cover'" class="pop-cover">
+                    </div>
+                    <img :src="item.cutout" :alt="item.title + ' character'" class="pop-character">
+                    <h3 class="pop-title">{{ item.title }}</h3>
+                </article>
+            </div>
+
+            <div v-else class="books-layout">
+                <div class="books-row">
+                    <button
+                        v-for="(book, idx) in booksList"
+                        :key="book.title"
+                        type="button"
+                        class="book-btn"
+                        :class="{ selected: selectedBookIndex === idx }"
+                        @click="selectedBookIndex = idx"
+                    >
+                        <img :src="book.cover" :alt="book.title + ' cover'">
+                        <span>{{ book.title }}</span>
+                    </button>
+                </div>
+
+                <aside class="book-quote-panel">
+                    <blockquote>"{{ selectedBook.quote }}"</blockquote>
+                    <span class="book-quote-author">{{ selectedBook.author }} / {{ selectedBook.title }}</span>
+                </aside>
+            </div>
+        </div>
+    `
+});
+
+hobbiesApp.mount("#hobbies-app");

@@ -459,3 +459,221 @@ h3,
 .guestbook-delete-btn:hover {
     color: #a83222;
 }
+
+/* ---------- Hobbies Showcase ---------- */
+
+.hobbies-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 28px;
+}
+
+.hobby-tabs {
+    display: inline-flex;
+    background: #e8e3d7;
+    border: 1px solid #d8d3c6;
+    border-radius: 999px;
+    padding: 4px;
+    gap: 4px;
+}
+
+.hobby-tab {
+    border: none;
+    background: transparent;
+    color: #585d56;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 8px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.hobby-tab.active {
+    background: #1c1e1b;
+    color: #f4f0e8;
+}
+
+.anime-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 240px));
+    gap: 32px;
+}
+
+.pop-card {
+    position: relative;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0 16px 18px;
+    perspective: 2500px;
+    cursor: pointer;
+}
+
+.pop-wrapper {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #d8d3c6;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+    z-index: 1;
+}
+
+.pop-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.pop-wrapper::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 96px;
+    background: linear-gradient(to bottom, transparent 10%, rgba(10, 12, 16, 0.85) 100%);
+}
+
+.pop-card:hover .pop-wrapper {
+    transform: perspective(900px) translateY(-4%) rotateX(25deg);
+    box-shadow: 0 26px 32px -10px rgba(0, 0, 0, 0.42);
+}
+
+.pop-character {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    width: 118%;
+    height: auto;
+    max-height: 112%;
+    object-fit: contain;
+    opacity: 0;
+    z-index: 2;
+    pointer-events: none;
+    transform: translate3d(-50%, 0%, 0);
+    filter: drop-shadow(0 18px 14px rgba(0, 0, 0, 0.45));
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.42s ease;
+}
+
+.pop-card:hover .pop-character {
+    opacity: 1;
+    transform: translate3d(-50%, -24%, 100px) scale(1.06);
+}
+
+.pop-title {
+    position: relative;
+    z-index: 3;
+    margin: 0;
+    color: #ffffff;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pop-card:hover .pop-title {
+    transform: translate3d(0, -20px, 100px);
+}
+
+.books-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 32px;
+    align-items: center;
+}
+
+.books-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.book-btn {
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.book-btn img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid #d8d3c6;
+    display: block;
+    transition: border-color 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.book-btn:hover img {
+    transform: translateY(-4px);
+}
+
+.book-btn.selected img {
+    border-color: #a83222;
+    transform: translateY(-6px);
+}
+
+.book-btn span {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #1c1e1b;
+}
+
+.book-quote-panel {
+    background: #faf7f0;
+    border: 1px solid #d8d3c6;
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.book-quote-panel blockquote {
+    margin: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+    line-height: 1.3;
+    color: #1c1e1b;
+}
+
+.book-quote-author {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: #a83222;
+}
+
+@media (max-width: 992px) {
+    .books-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .anime-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .pop-card {
+        height: 240px;
+    }
+
+    .books-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
