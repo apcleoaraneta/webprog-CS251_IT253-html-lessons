@@ -52,7 +52,7 @@ const aboutMeApp = createApp({
 aboutMeApp.component("about-card", {
     props: ["card"],
     template: `
-        <div :class="card.dark ? 'hover-card p-4 rounded-4 bg-dark text-white d-flex flex-column' : 'hover-card p-4 rounded-4 border bg-white d-flex flex-column'">
+        <div :class="card.dark ? 'hover-card p-4 rounded-4 bg-dark text-white d-flex flex-column flex-fill' : 'hover-card p-4 rounded-4 border bg-white d-flex flex-column flex-fill'">
             <p v-for="(text, index) in card.paragraphs"
                :key="index"
                :class="card.dark ? 'fs-6 text-white-50 lh-base mb-3' : 'fs-6 text-body-secondary lh-base mb-3'">

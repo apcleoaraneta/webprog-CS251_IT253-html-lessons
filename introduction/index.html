@@ -60,13 +60,13 @@
 
         <!--ABOUT ME-->
         <section id="about" class="section border-bottom">
-            <div class="row g-4 my-auto">
-                <div class="col-lg-5">
+            <div class="about-grid">
+                <div class="about-portrait-wrap">
                     <img src="assets/gallery.jpg" alt="Portrait of Leo Donn Araneta"
-                        class="w-100 h-100 rounded-4 border object-fit-cover about-portrait">
+                        class="about-portrait rounded-4 border">
                 </div>
 
-                <div id="about-app" class="col-lg-7 d-flex flex-column gap-4">
+                <div id="about-app" class="d-flex flex-column gap-3">
                     <about-card v-for="card in aboutMe" :key="card.title" :card="card">
                     </about-card>
                 </div>

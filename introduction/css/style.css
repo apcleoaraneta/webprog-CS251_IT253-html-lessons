@@ -301,6 +301,35 @@ h3,
     opacity: 1;
 }
 
-.about-portrait {
+.about-grid {
+    display: grid;
+    grid-template-columns: 0.72fr 1.28fr;
+    gap: 28px;
+    align-items: stretch;
+    margin: auto 0;
+}
+
+.about-portrait-wrap {
+    position: relative;
     min-height: 360px;
+}
+
+.about-portrait {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 992px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-portrait {
+        position: static;
+        height: 360px;
+    }
 }
