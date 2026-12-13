@@ -41,11 +41,11 @@
 
 | Section | Resources Used | How AI Was Used |
 | :--- | :--- | :--- |
-| **Navbar** | Bootstrap 5, `Plus Jakarta Sans` | None (coded manually) |
-| **Hero (`#hero`)** | Google Fonts, Socrates quote, Typespiration, One Page Love | Generated custom `zen-horizon.jpg` backdrop (Google Antigravity) |
+| **Navbar** | Bootstrap 5, `Plus Jakarta Sans` | Coded manually |
+| **Hero (`#hero`)** | Google Fonts, Socrates quote, Typespiration, One Page Love | Generated custom `zen-horizon.jpg` backdrop and assisted with editorial layout styling (Google Antigravity) |
 | **About (`#about`)** | Bootstrap 5, Vue.js 3 (`<about-card>`), Hyperplexed `.hover-card` | Assisted with CSS Grid alignment and `.hover-card` glow (Google Antigravity) |
-| **Education (`#education`)** | Bootstrap 5 cards, APC & AMA logos | None (coded manually) |
+| **Education (`#education`)** | Bootstrap 5 cards, APC & AMA logos | Coded manually |
 | **Projects (`#projects`)** | Bootstrap 5 grid, Hyperplexed `.hover-card`, project screenshots | Assisted with `.hover-card` border glow (Google Antigravity) |
-| **Hobbies (`#hobbies`)** | Bootstrap 5 responsive grid | None (coded manually) |
+| **Hobbies (`#hobbies`)** | Bootstrap 5 responsive grid | Coded manually |
 | **Gallery (`#gallery`)** | FreeFrontend, Hyperplexed / Palette.supply, personal photos | Adapted panning canvas into section and added mobile fallback (Google Antigravity) |
 | **Guestbook (`#guestbook`)** | Vue.js 3 (`<guestbook-board>`, `<guestbook-entry>`), Bootstrap 5, Google AI Studio, FreeFrontend Forms | Generated Vue 3 Guestbook with `localStorage` persistence (Google AI Studio) |
