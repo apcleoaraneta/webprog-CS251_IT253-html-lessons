@@ -75,3 +75,106 @@ document.addEventListener("mousemove", (e) => {
     card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
     card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
 }, { passive: true });
+
+// GUESTBOOK
+const GUESTBOOK_STORAGE_KEY = "leo_guestbook_entries_v1";
+
+const guestbookApp = createApp({
+    data() {
+        return {
+            newEntry: {
+                name: "",
+                role: "",
+                message: ""
+            },
+            entries: []
+        };
+    },
+    mounted() {
+        try {
+            const saved = localStorage.getItem(GUESTBOOK_STORAGE_KEY);
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                if (Array.isArray(parsed)) {
+                    this.entries = parsed;
+                }
+            }
+        } catch (err) {
+            console.error("Failed to load guestbook entries:", err);
+        }
+    },
+    watch: {
+        entries: {
+            deep: true,
+            handler(updated) {
+                try {
+                    localStorage.setItem(GUESTBOOK_STORAGE_KEY, JSON.stringify(updated));
+                } catch (err) {
+                    console.error("Failed to save guestbook entries:", err);
+                }
+            }
+        }
+    },
+    methods: {
+        addEntry() {
+            if (!this.newEntry.name || !this.newEntry.message) return;
+
+            this.entries.unshift({
+                id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+                name: this.newEntry.name,
+                role: this.newEntry.role,
+                message: this.newEntry.message,
+                createdAt: new Date().toISOString()
+            });
+
+            this.newEntry.name = "";
+            this.newEntry.role = "";
+            this.newEntry.message = "";
+        },
+        deleteEntry(id) {
+            this.entries = this.entries.filter((entry) => entry.id !== id);
+        },
+        clearEntries() {
+            this.entries = [];
+        }
+    }
+});
+
+guestbookApp.component("guestbook-entry", {
+    props: ["entry"],
+    emits: ["remove"],
+    methods: {
+        formatDate(isoString) {
+            return new Date(isoString).toLocaleDateString(undefined, {
+                month: "short",
+                day: "numeric",
+                year: "numeric"
+            });
+        }
+    },
+    template: `
+        <article class="card hover-card border rounded-4 p-4">
+            <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <h3 class="h6 fw-bold mb-0">{{ entry.name }}</h3>
+                    <span v-if="entry.role" class="badge text-bg-light border text-body-secondary">
+                        {{ entry.role }}
+                    </span>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                    <span class="guestbook-date">{{ formatDate(entry.createdAt) }}</span>
+                    <button
+                        type="button"
+                        class="guestbook-delete-btn"
+                        @click="$emit('remove', entry.id)"
+                        aria-label="Delete entry"
+                        title="Remove entry"
+                    >&times;</button>
+                </div>
+            </div>
+            <p class="text-body-secondary small mb-0 guestbook-message">{{ entry.message }}</p>
+        </article>
+    `
+});
+
+guestbookApp.mount("#guestbook-app");

@@ -352,3 +352,103 @@ h3,
         height: 360px;
     }
 }
+
+/* ---------- Guestbook ---------- */
+
+[v-cloak] {
+    display: none;
+}
+
+.guestbook-eyebrow,
+.guestbook-label,
+.guestbook-date,
+.guestbook-char-count,
+.guestbook-clear-btn {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.guestbook-eyebrow,
+.guestbook-label {
+    display: block;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #585d56;
+}
+
+.guestbook-date,
+.guestbook-char-count {
+    font-size: 0.72rem;
+    color: #585d56;
+}
+
+.guestbook-input {
+    background-color: #f4f0e8;
+    border-color: #d8d3c6;
+    color: #1c1e1b;
+    border-radius: 0.65rem;
+    font-size: 0.92rem;
+}
+
+.guestbook-input:focus {
+    background-color: #faf7f0;
+    border-color: #a83222;
+    box-shadow: 0 0 0 0.2rem rgba(168, 50, 34, 0.14);
+    color: #1c1e1b;
+}
+
+.guestbook-submit {
+    background-color: #a83222;
+    border-color: #a83222;
+    color: #faf7f0;
+    font-weight: 600;
+    border-radius: 0.65rem;
+    padding: 0.6rem 1rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.guestbook-submit:hover,
+.guestbook-submit:focus {
+    background-color: #8b281b;
+    border-color: #8b281b;
+    color: #faf7f0;
+}
+
+.guestbook-clear-btn {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #585d56;
+    border: 1px solid #d8d3c6;
+    background: transparent;
+}
+
+.guestbook-clear-btn:hover {
+    color: #a83222;
+    border-color: #a83222;
+}
+
+.guestbook-list {
+    max-height: 360px;
+    overflow-y: auto;
+}
+
+.guestbook-message {
+    white-space: pre-wrap;
+    line-height: 1.55;
+}
+
+.guestbook-delete-btn {
+    background: transparent;
+    border: none;
+    color: #585d56;
+    font-size: 1.15rem;
+    line-height: 1;
+    padding: 0 4px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.guestbook-delete-btn:hover {
+    color: #a83222;
+}
