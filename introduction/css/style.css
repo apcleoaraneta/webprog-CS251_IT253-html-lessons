@@ -1,15 +1,36 @@
+:root {
+    --bs-body-bg: #f4f0e8;
+    --bs-body-color: #1c1e1b;
+    --bs-secondary-color: #585d56;
+    --bs-tertiary-bg: #e8e3d7;
+    --bs-border-color: #d8d3c6;
+    --bs-dark-rgb: 31, 36, 32;
+}
+
 html {
     scroll-behavior: smooth;
     scroll-snap-type: y mandatory;
-    background: #fafafa;
-    color: #111113;
+    background: #f4f0e8;
+    color: #1c1e1b;
 }
 
 body {
     font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #f4f0e8;
+    color: #1c1e1b;
     margin: 0;
     line-height: 1.6;
     overflow-x: hidden;
+}
+
+.navbar {
+    background: #f4f0e8 !important;
+    border-color: #d8d3c6 !important;
+}
+
+.card,
+#about .bg-white {
+    background-color: #faf7f0 !important;
 }
 
 h1,
@@ -47,7 +68,7 @@ h3,
     font-weight: 500;
     line-height: 1;
     letter-spacing: -0.01em;
-    color: #111113;
+    color: #1c1e1b;
 }
 
 #about h2 {
