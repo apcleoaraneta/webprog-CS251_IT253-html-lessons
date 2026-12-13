@@ -73,6 +73,16 @@ h3,
     justify-content: flex-start;
 }
 
+#hero {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding: 40px 24px;
+    background-color: #f4f0e8;
+    background-size: cover;
+    background-position: center;
+    background-image: url("../assets/zen-horizon.jpg");
+}
+
 .section h2 {
     margin-top: auto;
     margin-bottom: 20px;
