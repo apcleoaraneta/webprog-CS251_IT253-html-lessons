@@ -79,7 +79,46 @@ document.addEventListener("mousemove", (e) => {
 // GUESTBOOK
 const GUESTBOOK_STORAGE_KEY = "leo_guestbook_entries_v1";
 
-const guestbookApp = createApp({
+const guestbookApp = createApp({});
+
+guestbookApp.component("guestbook-entry", {
+    props: ["entry"],
+    emits: ["remove"],
+    methods: {
+        formatDate(isoString) {
+            return new Date(isoString).toLocaleDateString(undefined, {
+                month: "short",
+                day: "numeric",
+                year: "numeric"
+            });
+        }
+    },
+    template: `
+        <article class="card hover-card border rounded-4 p-4">
+            <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <h3 class="h6 fw-bold mb-0">{{ entry.name }}</h3>
+                    <span v-if="entry.role" class="badge text-bg-light border text-body-secondary">
+                        {{ entry.role }}
+                    </span>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                    <span class="guestbook-date">{{ formatDate(entry.createdAt) }}</span>
+                    <button
+                        type="button"
+                        class="guestbook-delete-btn"
+                        @click="$emit('remove', entry.id)"
+                        aria-label="Delete entry"
+                        title="Remove entry"
+                    >&times;</button>
+                </div>
+            </div>
+            <p class="text-body-secondary small mb-0 guestbook-message">{{ entry.message }}</p>
+        </article>
+    `
+});
+
+guestbookApp.component("guestbook-board", {
     data() {
         return {
             newEntry: {
@@ -137,43 +176,71 @@ const guestbookApp = createApp({
         clearEntries() {
             this.entries = [];
         }
-    }
-});
-
-guestbookApp.component("guestbook-entry", {
-    props: ["entry"],
-    emits: ["remove"],
-    methods: {
-        formatDate(isoString) {
-            return new Date(isoString).toLocaleDateString(undefined, {
-                month: "short",
-                day: "numeric",
-                year: "numeric"
-            });
-        }
     },
     template: `
-        <article class="card hover-card border rounded-4 p-4">
-            <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
-                <div class="d-flex flex-wrap align-items-center gap-2">
-                    <h3 class="h6 fw-bold mb-0">{{ entry.name }}</h3>
-                    <span v-if="entry.role" class="badge text-bg-light border text-body-secondary">
-                        {{ entry.role }}
-                    </span>
-                </div>
-                <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                    <span class="guestbook-date">{{ formatDate(entry.createdAt) }}</span>
-                    <button
-                        type="button"
-                        class="guestbook-delete-btn"
-                        @click="$emit('remove', entry.id)"
-                        aria-label="Delete entry"
-                        title="Remove entry"
-                    >&times;</button>
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-5">
+                <div class="card hover-card border rounded-4 p-4 h-100">
+                    <h3 class="h5 fw-bold mb-1">Sign the Guestbook</h3>
+                    <p class="text-body-secondary small mb-3">
+                        Thoughts, feedback, or just saying hello. Entries are saved locally in your browser.
+                    </p>
+
+                    <form @submit.prevent="addEntry" class="d-flex flex-column gap-3 flex-fill">
+                        <div>
+                            <label for="gb-name" class="guestbook-label mb-1">Name *</label>
+                            <input id="gb-name" v-model.trim="newEntry.name" type="text" maxlength="50"
+                                class="form-control guestbook-input" placeholder="Your name" required>
+                        </div>
+
+                        <div>
+                            <label for="gb-role" class="guestbook-label mb-1">Role / Affiliation</label>
+                            <input id="gb-role" v-model.trim="newEntry.role" type="text" maxlength="40"
+                                class="form-control guestbook-input"
+                                placeholder="Classmate, Visitor, Developer...">
+                        </div>
+
+                        <div class="flex-fill d-flex flex-column">
+                            <label for="gb-message" class="guestbook-label mb-1">Message *</label>
+                            <textarea id="gb-message" v-model.trim="newEntry.message" rows="3" maxlength="280"
+                                class="form-control guestbook-input flex-fill"
+                                placeholder="Write a short note..." required></textarea>
+                            <div class="text-end guestbook-char-count mt-1">
+                                {{ newEntry.message.length }}/280
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn guestbook-submit w-100 mt-auto">
+                            Post Entry
+                        </button>
+                    </form>
                 </div>
             </div>
-            <p class="text-body-secondary small mb-0 guestbook-message">{{ entry.message }}</p>
-        </article>
+
+            <div class="col-lg-7 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="guestbook-eyebrow mb-0">
+                        {{ entries.length }} {{ entries.length === 1 ? 'Entry' : 'Entries' }}
+                    </span>
+                    <button v-if="entries.length > 0" type="button" class="btn btn-sm guestbook-clear-btn"
+                        @click="clearEntries">
+                        Clear All
+                    </button>
+                </div>
+
+                <div v-if="entries.length === 0" class="card border rounded-4 p-4 text-center my-auto">
+                    <p class="text-body-secondary small mb-0">
+                        No notes yet. Be the first to sign the guestbook.
+                    </p>
+                </div>
+
+                <div v-else class="guestbook-list d-flex flex-column gap-3 pe-lg-1">
+                    <guestbook-entry v-for="entry in entries" :key="entry.id" :entry="entry"
+                        @remove="deleteEntry">
+                    </guestbook-entry>
+                </div>
+            </div>
+        </div>
     `
 });
 
